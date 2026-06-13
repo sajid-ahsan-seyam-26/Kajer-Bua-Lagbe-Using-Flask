@@ -81,3 +81,4 @@ kajer_bua_lagbe/
 ## Important Note
 
 Notifications go to a worker only when the worker registered using the worker registration form because that creates a login account linked with the worker profile. Admin-added demo workers do not have worker login accounts unless you add a user link manually.
+<img width="1600" height="1600" alt="Image" src="https://github.com/user-attachments/assets/ecb54f17-e580-4f42-addd-6db36ad355ee" />
