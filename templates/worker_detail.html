@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ worker.name }} | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="container profile-layout section-small">
+    <div class="profile-main">
+        <div class="profile-card">
+            <div class="profile-head">
+                <div class="profile-avatar">{{ worker.name[:1] }}</div>
+                <div>
+                    <span class="badge">{{ worker.category }}</span>
+                    <h1>{{ worker.name }}</h1>
+                    <p>📍 {{ worker.location }} • ⭐ {{ worker.rating }} Rating • {{ worker.experience }} Experience</p>
+                </div>
+            </div>
+
+            <p class="profile-bio">{{ worker.bio }}</p>
+
+            <div class="detail-grid">
+                <div><span>Age</span><strong>{{ worker.age }} years</strong></div>
+                <div><span>Availability</span><strong>{{ worker.availability }}</strong></div>
+                <div><span>Hourly Rate</span><strong>৳ {{ worker.hourly_rate }}</strong></div>
+                <div><span>Monthly Rate</span><strong>৳ {{ worker.monthly_rate }}</strong></div>
+            </div>
+
+            <h3>Skills</h3>
+            <div class="tags large-tags">
+                {% for skill in worker.skills.split(',') %}
+                    <span>{{ skill.strip() }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h2>Reviews</h2>
+            {% if session.get('user_id') and session.get('role') == 'customer' %}
+                <form action="{{ url_for('add_review', worker_id=worker.id) }}" method="POST" class="review-form">
+                    <select name="rating">
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                    <input type="text" name="comment" placeholder="Write a short review...">
+                    <button class="btn btn-primary" type="submit">Add Review</button>
+                </form>
+            {% endif %}
+
+            {% if reviews %}
+                <div class="review-list">
+                    {% for review in reviews %}
+                        <div class="review-card">
+                            <strong>{{ review.user_name }}</strong>
+                            <span>⭐ {{ review.rating }}</span>
+                            <p>{{ review.comment }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">No reviews yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <aside class="booking-box">
+        <h2>Book This Helper</h2>
+        <p>Submit your service request. Admin will review and confirm.</p>
+
+        {% if session.get('role') == 'customer' %}
+            <form action="{{ url_for('book_worker', worker_id=worker.id) }}" method="POST" class="booking-form">
+                <label>Service Type *</label>
+                <select name="service_type" required>
+                    <option value="">Select service</option>
+                    <option>One-time Cleaning</option>
+                    <option>Daily Cooking</option>
+                    <option>Full-time Homemaker</option>
+                    <option>Child Care</option>
+                    <option>Elder Care</option>
+                </select>
+
+                <label>Date *</label>
+                <input type="date" name="booking_date" required>
+
+                <label>Time *</label>
+                <input type="time" name="booking_time" required>
+
+                <label>Address *</label>
+                <textarea name="address" rows="3" placeholder="Write your home address" required></textarea>
+
+                <label>Note</label>
+                <textarea name="note" rows="3" placeholder="Any special instruction?"></textarea>
+
+                <button type="submit" class="btn btn-primary btn-full">Send Booking Request</button>
+            </form>
+        {% elif session.get('role') == 'admin' %}
+            <div class="empty-box small-empty">Admin cannot send customer booking.</div>
+        {% elif session.get('role') == 'worker' %}
+            <div class="empty-box small-empty">Worker accounts cannot book another helper. Use a customer account to send booking.</div>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-full">Login to Book</a>
+            <a href="{{ url_for('register') }}" class="btn btn-outline-dark btn-full">Create Account</a>
+        {% endif %}
+    </aside>
+</section>
+{% endblock %}

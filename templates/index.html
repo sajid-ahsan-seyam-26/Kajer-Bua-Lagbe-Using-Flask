@@ -1,0 +1,199 @@
+{% extends "base.html" %} {% block title %}Home | Kajer Bua Lagbe{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="badge">Trusted Home Service Platform</span>
+      <h1>Find reliable homemakers for your family, fast and safely.</h1>
+      <p>
+        Search verified home helpers for cooking, cleaning, child care, elder
+        care and full-time family support.
+      </p>
+
+      <form action="{{ url_for('search') }}" class="hero-search">
+        <input
+          type="text"
+          name="keyword"
+          placeholder="Search: cooking, cleaning, child care..."
+        />
+        <input
+          type="text"
+          name="location"
+          placeholder="Location: Dhaka, Mirpur, Uttara..."
+        />
+        <button type="submit" class="btn btn-primary">Search Now</button>
+      </form>
+
+      <div class="hero-actions">
+        <a href="{{ url_for('search') }}" class="btn btn-dark">Find a Helper</a>
+        <a href="{{ url_for('register') }}" class="btn btn-light"
+          >Create Account</a
+        >
+        <a
+          href="{{ url_for('worker_register') }}"
+          class="btn btn-outline-dark hero-worker-btn"
+          >Become a Helper</a
+        >
+      </div>
+    </div>
+
+    <div class="hero-card glass-card">
+      <div class="hero-card-top">
+        <div>
+          <span class="mini-label">Live Booking</span>
+          <h3>Home Helper Request</h3>
+        </div>
+        <span class="status-pill">Active</span>
+      </div>
+      <div class="service-row">
+        <span>🧹</span>
+        <div>
+          <strong>Deep Cleaning</strong>
+          <p>Mirpur • Today</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <span>🍲</span>
+        <div>
+          <strong>Cooking Support</strong>
+          <p>Dhanmondi • Morning</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <span>👶</span>
+        <div>
+          <strong>Child Care</strong>
+          <p>Uttara • Full day</p>
+        </div>
+      </div>
+      <div class="trust-box">
+        <strong>4.8/5</strong>
+        <span>Average service rating from families</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container stats-section">
+  <div class="stat-card">
+    <h2>{{ total_workers }}+</h2>
+    <p>Active Helpers</p>
+  </div>
+  <div class="stat-card">
+    <h2>{{ total_bookings }}+</h2>
+    <p>Total Bookings</p>
+  </div>
+  <div class="stat-card">
+    <h2>6+</h2>
+    <p>Service Categories</p>
+  </div>
+  <div class="stat-card">
+    <h2>24/7</h2>
+    <p>Request Support</p>
+  </div>
+</section>
+
+<section class="section soft-bg">
+  <div class="container">
+    <div class="section-heading">
+      <span class="badge">How It Works</span>
+      <h2>Book a trusted helper in 3 simple steps</h2>
+      <p>
+        Beginner-friendly full-stack system with search, worker
+        self-registration, booking, notification and management features.
+      </p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span>01</span>
+        <h3>Search Helper</h3>
+        <p>Filter by location, category, skill and availability.</p>
+      </div>
+      <div class="step-card">
+        <span>02</span>
+        <h3>Send Booking</h3>
+        <p>Choose date, time, service type and address.</p>
+      </div>
+      <div class="step-card">
+        <span>03</span>
+        <h3>Worker Gets Notification</h3>
+        <p>
+          When a customer books a self-registered worker, the worker dashboard
+          receives a hire notification.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading split-heading">
+      <div>
+        <span class="badge">Top Rated</span>
+        <h2>Featured homemakers</h2>
+      </div>
+      <a href="{{ url_for('search') }}" class="btn btn-outline-dark"
+        >View All</a
+      >
+    </div>
+
+    <div class="worker-grid">
+      {% for worker in featured_workers %} {% include
+      "partials/worker_card.html" %} {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section worker-join-section">
+  <div class="container worker-join-grid">
+    <div>
+      <span class="badge">For Kajer Bua / Homemakers</span>
+      <h2>Create your own worker profile</h2>
+      <p>
+        Workers can register themselves, add skills, service area, rates,
+        availability and receive hire notifications directly inside their
+        dashboard.
+      </p>
+      <a href="{{ url_for('worker_register') }}" class="btn btn-primary"
+        >Register as Worker</a
+      >
+    </div>
+    <div class="worker-join-card glass-card">
+      <div class="service-row">
+        <span>🔔</span>
+        <div>
+          <strong>Instant Hire Notification</strong>
+          <p>New customer booking appears in worker panel.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <span>🧾</span>
+        <div>
+          <strong>Booking Request List</strong>
+          <p>Worker can see customer phone, date, time and address.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <span>✏️</span>
+        <div>
+          <strong>Edit Own Profile</strong>
+          <p>Update rate, skills, bio and availability anytime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-box">
+    <h2>Need a reliable home helper today?</h2>
+    <p>
+      Create an account and submit your first booking request within minutes.
+    </p>
+    <a href="{{ url_for('search') }}" class="btn btn-primary"
+      >Start Searching</a
+    >
+  </div>
+</section>
+{% endblock %}

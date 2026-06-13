@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Worker Register | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="auth-section worker-auth-bg">
+    <div class="auth-card wide-auth worker-register-card">
+        <span class="badge">Worker Self Registration</span>
+        <h1>Kajer Bua / Homemaker Profile Create</h1>
+        <p>নিজের account খুলে profile create korun. Customer hire korle apnar dashboard-e notification ashbe.</p>
+
+        <div class="account-choice-grid">
+            <a href="{{ url_for('register') }}" class="choice-card">
+                <span>🏠</span>
+                <strong>I need a helper</strong>
+                <small>Customer account</small>
+            </a>
+            <a href="{{ url_for('worker_register') }}" class="choice-card active-choice">
+                <span>🧕</span>
+                <strong>I am a homemaker</strong>
+                <small>Worker account</small>
+            </a>
+        </div>
+
+        <form method="POST" class="auth-form two-col-form worker-form">
+            <div class="form-section-title full-field">Login Information</div>
+            <div>
+                <label>Full Name *</label>
+                <input type="text" name="name" placeholder="Example: Rina Akter" required>
+            </div>
+            <div>
+                <label>Email *</label>
+                <input type="email" name="email" placeholder="Email address" required>
+            </div>
+            <div>
+                <label>Phone *</label>
+                <input type="text" name="phone" placeholder="017XXXXXXXX" required>
+            </div>
+            <div>
+                <label>Password *</label>
+                <input type="password" name="password" placeholder="Create password" required>
+            </div>
+            <div class="full-field">
+                <label>Address</label>
+                <textarea name="address" rows="2" placeholder="Your present address"></textarea>
+            </div>
+
+            <div class="form-section-title full-field">Worker Profile Information</div>
+            <div>
+                <label>Age</label>
+                <input type="number" name="age" placeholder="Example: 32">
+            </div>
+            <div>
+                <label>Work Location *</label>
+                <input type="text" name="location" placeholder="Mirpur, Uttara, Dhanmondi" required>
+            </div>
+            <div>
+                <label>Service Category *</label>
+                <select name="category" required>
+                    <option value="">Select category</option>
+                    <option>Full-time Homemaker</option>
+                    <option>Part-time Cleaning</option>
+                    <option>Cooking Specialist</option>
+                    <option>Child Care</option>
+                    <option>Elder Care</option>
+                    <option>Deep Cleaning</option>
+                </select>
+            </div>
+            <div>
+                <label>Experience</label>
+                <input type="text" name="experience" placeholder="Example: 5 years">
+            </div>
+            <div>
+                <label>Hourly Rate</label>
+                <input type="number" name="hourly_rate" placeholder="Example: 250">
+            </div>
+            <div>
+                <label>Monthly Rate</label>
+                <input type="number" name="monthly_rate" placeholder="Example: 18000">
+            </div>
+            <div>
+                <label>Availability</label>
+                <input type="text" name="availability" placeholder="Morning / Evening / Full Day">
+            </div>
+            <div>
+                <label>Skills</label>
+                <input type="text" name="skills" placeholder="Cooking, Cleaning, Child Care">
+            </div>
+            <div class="full-field">
+                <label>Short Bio</label>
+                <textarea name="bio" rows="4" placeholder="Write about your work experience and service quality"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full full-field">Create Worker Account</button>
+        </form>
+
+        <p class="auth-link">Already have account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div class="container">
+        <span class="badge">Admin Panel</span>
+        <h1>Service Management Dashboard</h1>
+        <p>Track users, workers and booking requests from a professional admin panel.</p>
+    </div>
+</section>
+
+<section class="container section-small">
+    <div class="admin-stats">
+        <div class="stat-card admin-card"><h2>{{ total_users }}</h2><p>Customers</p></div>
+        <div class="stat-card admin-card"><h2>{{ total_workers }}</h2><p>Active Workers</p></div>
+        <div class="stat-card admin-card"><h2>{{ pending_bookings }}</h2><p>Pending Requests</p></div>
+        <div class="stat-card admin-card"><h2>{{ completed_bookings }}</h2><p>Completed Jobs</p></div>
+    </div>
+
+    <div class="admin-actions">
+        <a href="{{ url_for('admin_workers') }}" class="btn btn-primary">Manage Workers</a>
+        <a href="{{ url_for('admin_bookings') }}" class="btn btn-outline-dark">Manage Bookings</a>
+    </div>
+
+    <div class="panel-card">
+        <div class="section-heading left-heading">
+            <span class="badge">Recent Activity</span>
+            <h2>Latest Booking Requests</h2>
+        </div>
+
+        {% if latest_bookings %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Helper</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in latest_bookings %}
+                            <tr>
+                                <td>{{ booking.customer_name }}</td>
+                                <td>{{ booking.worker_name }}</td>
+                                <td>{{ booking.service_type }}</td>
+                                <td>{{ booking.booking_date }}</td>
+                                <td><span class="status status-{{ booking.status|lower }}">{{ booking.status }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-box">No booking request yet.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

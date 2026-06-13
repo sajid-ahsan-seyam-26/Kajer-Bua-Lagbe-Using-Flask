@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div class="container">
+        <span class="badge">Customer Dashboard</span>
+        <h1>Hello, {{ user.name }}</h1>
+        <p>Manage your home-service booking requests and notifications from one place.</p>
+    </div>
+</section>
+
+<section class="container section-small">
+    <div class="dashboard-grid">
+        <div class="profile-summary">
+            <h2>Profile</h2>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong> {{ user.phone or 'Not added' }}</p>
+            <p><strong>Address:</strong> {{ user.address or 'Not added' }}</p>
+            <a href="{{ url_for('search') }}" class="btn btn-primary btn-full">Book New Helper</a>
+        </div>
+
+        <div class="booking-history">
+            <div class="section-heading left-heading">
+                <span class="badge">Notifications</span>
+                <h2>Latest Updates</h2>
+            </div>
+
+            {% if notifications %}
+                <div class="notification-list">
+                    {% for item in notifications %}
+                        <div class="notification-card {% if item.is_read == 0 %}unread{% endif %}">
+                            <div>
+                                <strong>{{ item.title }}</strong>
+                                <p>{{ item.message }}</p>
+                                <small>{{ item.created_at }}</small>
+                            </div>
+                            {% if item.is_read == 0 %}<span class="new-dot">New</span>{% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <form action="{{ url_for('mark_notifications_read') }}" method="POST" class="mark-read-form">
+                    <button type="submit" class="btn btn-outline-dark">Mark all as read</button>
+                </form>
+            {% else %}
+                <div class="empty-box small-empty">No notification yet.</div>
+            {% endif %}
+
+            <div class="section-heading left-heading dashboard-second-heading">
+                <span class="badge">My Bookings</span>
+                <h2>Booking History</h2>
+            </div>
+
+            {% if bookings %}
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Helper</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                                <tr>
+                                    <td>{{ booking.worker_name }}<br><small>{{ booking.location }}</small></td>
+                                    <td>{{ booking.service_type }}</td>
+                                    <td>{{ booking.booking_date }}</td>
+                                    <td>{{ booking.booking_time }}</td>
+                                    <td><span class="status status-{{ booking.status|lower }}">{{ booking.status }}</span></td>
+                                    <td>{{ booking.worker_phone }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-box">
+                    <h3>No booking yet</h3>
+                    <p>Search a worker and submit your first request.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-primary">Find Helper</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

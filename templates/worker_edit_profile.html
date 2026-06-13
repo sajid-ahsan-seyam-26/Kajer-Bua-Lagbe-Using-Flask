@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Edit Worker Profile | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div class="container">
+        <span class="badge">Edit Profile</span>
+        <h1>Update Your Worker Profile</h1>
+        <p>Keep your location, rate, availability and skills updated for customers.</p>
+    </div>
+</section>
+
+<section class="container section-small">
+    <div class="panel-card edit-profile-card">
+        <form method="POST" class="auth-form two-col-form worker-form">
+            <div class="form-section-title full-field">Basic Information</div>
+            <div>
+                <label>Full Name *</label>
+                <input type="text" name="name" value="{{ worker.name }}" required>
+            </div>
+            <div>
+                <label>Phone *</label>
+                <input type="text" name="phone" value="{{ worker.phone }}" required>
+            </div>
+            <div class="full-field">
+                <label>Address</label>
+                <textarea name="address" rows="2">{{ user.address or '' }}</textarea>
+            </div>
+
+            <div class="form-section-title full-field">Service Information</div>
+            <div>
+                <label>Age</label>
+                <input type="number" name="age" value="{{ worker.age }}">
+            </div>
+            <div>
+                <label>Work Location *</label>
+                <input type="text" name="location" value="{{ worker.location }}" required>
+            </div>
+            <div>
+                <label>Service Category *</label>
+                <select name="category" required>
+                    {% set categories = ['Full-time Homemaker', 'Part-time Cleaning', 'Cooking Specialist', 'Child Care', 'Elder Care', 'Deep Cleaning'] %}
+                    {% for item in categories %}
+                        <option {% if worker.category == item %}selected{% endif %}>{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Experience</label>
+                <input type="text" name="experience" value="{{ worker.experience }}">
+            </div>
+            <div>
+                <label>Hourly Rate</label>
+                <input type="number" name="hourly_rate" value="{{ worker.hourly_rate }}">
+            </div>
+            <div>
+                <label>Monthly Rate</label>
+                <input type="number" name="monthly_rate" value="{{ worker.monthly_rate }}">
+            </div>
+            <div>
+                <label>Availability</label>
+                <input type="text" name="availability" value="{{ worker.availability }}">
+            </div>
+            <div>
+                <label>Skills</label>
+                <input type="text" name="skills" value="{{ worker.skills }}">
+            </div>
+            <div class="full-field">
+                <label>Short Bio</label>
+                <textarea name="bio" rows="4">{{ worker.bio }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full full-field">Save Profile Changes</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

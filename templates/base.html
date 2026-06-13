@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kajer Bua Lagbe{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-icon">KB</span>
+                <span>Kajer Bua <b>Lagbe</b></span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('search') }}">Find Helper</a>
+
+                {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+                    <a href="{{ url_for('admin_workers') }}">Workers</a>
+                    <a href="{{ url_for('admin_bookings') }}">Bookings</a>
+                {% elif session.get('role') == 'worker' %}
+                    <a href="{{ url_for('worker_dashboard') }}">
+                        Worker Panel
+                        {% if unread_notification_count > 0 %}
+                            <span class="nav-count">{{ unread_notification_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{{ url_for('worker_profile_edit') }}">Edit Profile</a>
+                {% elif session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}">
+                        Dashboard
+                        {% if unread_notification_count > 0 %}
+                            <span class="nav-count">{{ unread_notification_count }}</span>
+                        {% endif %}
+                    </a>
+                {% endif %}
+
+                {% if session.get('user_id') %}
+                    <span class="nav-user">Hi, {{ session.get('name') }}</span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-small btn-light">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('worker_register') }}" class="btn btn-small btn-outline">Become Helper</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-small btn-outline">Login</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-small btn-primary">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="flash-area container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>Kajer Bua Lagbe</h3>
+                <p>A professional homemaker search and home-service management platform built with Flask and SQLite.</p>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <p>Cleaning • Cooking • Child Care • Elder Care • Full-time Homemaker</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: support@kajerbua.com<br>Phone: 01700-000000</p>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Kajer Bua Lagbe. All rights reserved.</p>
+    </footer>
+
+    <button id="topBtn" class="top-btn">↑</button>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div class="container">
+        <span class="badge">Admin Panel</span>
+        <h1>Manage Booking Requests</h1>
+        <p>Approve, reject or complete home-service requests.</p>
+    </div>
+</section>
+
+<section class="container section-small">
+    <div class="panel-card">
+        {% if bookings %}
+            <div class="table-wrap">
+                <table class="data-table booking-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Helper</th>
+                            <th>Service</th>
+                            <th>Schedule</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                            <tr>
+                                <td>{{ booking.customer_name }}<br><small>{{ booking.customer_phone }}</small></td>
+                                <td>{{ booking.worker_name }}</td>
+                                <td>{{ booking.service_type }}</td>
+                                <td>{{ booking.booking_date }}<br><small>{{ booking.booking_time }}</small></td>
+                                <td>{{ booking.address }}<br><small>{{ booking.note }}</small></td>
+                                <td><span class="status status-{{ booking.status|lower }}">{{ booking.status }}</span></td>
+                                <td>
+                                    <form action="{{ url_for('update_booking_status', booking_id=booking.id) }}" method="POST" class="status-form">
+                                        <select name="status">
+                                            <option {% if booking.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                            <option {% if booking.status == 'Approved' %}selected{% endif %}>Approved</option>
+                                            <option {% if booking.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                            <option {% if booking.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                        </select>
+                                        <button class="btn btn-small btn-primary" type="submit">Save</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-box">No booking requests found.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

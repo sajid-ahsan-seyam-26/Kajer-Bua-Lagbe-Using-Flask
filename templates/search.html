@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Find Helper | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="badge">Search Homemaker</span>
+        <h1>Find the right helper for your home</h1>
+        <p>Use filters to search by skill, location and service category.</p>
+    </div>
+</section>
+
+<section class="container search-panel">
+    <form action="{{ url_for('search') }}" class="filter-form">
+        <div>
+            <label>Keyword</label>
+            <input type="text" name="keyword" value="{{ keyword }}" placeholder="Cooking, cleaning, child care">
+        </div>
+        <div>
+            <label>Location</label>
+            <select name="location">
+                <option value="">All Locations</option>
+                {% for item in locations %}
+                    <option value="{{ item.location }}" {% if location == item.location %}selected{% endif %}>{{ item.location }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Category</label>
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for item in categories %}
+                    <option value="{{ item.category }}" {% if category == item.category %}selected{% endif %}>{{ item.category }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Apply Filter</button>
+    </form>
+
+    <div class="instant-search">
+        <input type="text" id="instantSearch" placeholder="Instant search from visible results...">
+    </div>
+</section>
+
+<section class="container section-small">
+    <div class="results-header">
+        <h2>{{ workers|length }} Helper Found</h2>
+        <p>Choose a profile and send your booking request.</p>
+    </div>
+
+    {% if workers %}
+        <div class="worker-grid" id="workerGrid">
+            {% for worker in workers %}
+                {% include "partials/worker_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <h3>No helper found</h3>
+            <p>Try another location, category or keyword.</p>
+            <a href="{{ url_for('search') }}" class="btn btn-primary">Reset Filter</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

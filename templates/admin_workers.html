@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Manage Workers | Kajer Bua Lagbe{% endblock %}
+
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div class="container">
+        <span class="badge">Admin Panel</span>
+        <h1>Manage Homemakers</h1>
+        <p>Add admin-created workers, review self-registered workers and control active/inactive status.</p>
+    </div>
+</section>
+
+<section class="container section-small admin-layout">
+    <div class="panel-card add-worker-card">
+        <h2>Add New Worker</h2>
+        <form method="POST" class="admin-form">
+            <input type="text" name="name" placeholder="Worker name" required>
+            <input type="number" name="age" placeholder="Age">
+            <input type="text" name="phone" placeholder="Phone number">
+            <input type="text" name="location" placeholder="Location" required>
+            <input type="text" name="category" placeholder="Category" required>
+            <input type="text" name="experience" placeholder="Experience, e.g. 5 years">
+            <input type="number" name="hourly_rate" placeholder="Hourly rate">
+            <input type="number" name="monthly_rate" placeholder="Monthly rate">
+            <input type="text" name="availability" placeholder="Availability">
+            <input type="text" name="skills" placeholder="Skills separated by comma">
+            <textarea name="bio" rows="4" placeholder="Short bio"></textarea>
+            <button type="submit" class="btn btn-primary btn-full">Add Worker</button>
+        </form>
+    </div>
+
+    <div class="panel-card">
+        <div class="section-heading left-heading">
+            <span class="badge">Worker List</span>
+            <h2>All Homemakers</h2>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Rate</th>
+                        <th>Account</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for worker in workers %}
+                        <tr>
+                            <td>{{ worker.name }}<br><small>{{ worker.phone }}</small></td>
+                            <td>{{ worker.category }}</td>
+                            <td>{{ worker.location }}</td>
+                            <td>৳ {{ worker.hourly_rate }}/hr</td>
+                            <td>
+                                {% if worker.login_email %}
+                                    <span class="status status-approved">Self Registered</span><br><small>{{ worker.login_email }}</small>
+                                {% else %}
+                                    <span class="status status-inactive">Admin Added</span>
+                                {% endif %}
+                            </td>
+                            <td><span class="status status-{{ worker.status }}">{{ worker.status }}</span></td>
+                            <td><a href="{{ url_for('toggle_worker', worker_id=worker.id) }}" class="btn btn-small btn-outline-dark">Toggle</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

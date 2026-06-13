@@ -1,0 +1,30 @@
+<div class="worker-card" data-name="{{ worker.name }}" data-location="{{ worker.location }}" data-category="{{ worker.category }}">
+    <div class="worker-top">
+        <div class="avatar">{{ worker.name[:1] }}</div>
+        <div>
+            <h3>{{ worker.name }}</h3>
+            <p>{{ worker.category }}</p>
+        </div>
+    </div>
+
+    <div class="rating-row">
+        <span>⭐ {{ worker.rating }}</span>
+        <span>{{ worker.experience }}</span>
+    </div>
+
+    <p class="worker-bio">{{ worker.bio }}</p>
+
+    <div class="tags">
+        {% for skill in worker.skills.split(',')[:3] %}
+            <span>{{ skill.strip() }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="worker-info">
+        <p>📍 {{ worker.location }}</p>
+        <p>⏰ {{ worker.availability }}</p>
+        <p>৳ {{ worker.hourly_rate }}/hour • ৳ {{ worker.monthly_rate }}/month</p>
+    </div>
+
+    <a href="{{ url_for('worker_detail', worker_id=worker.id) }}" class="btn btn-card">View Profile</a>
+</div>
